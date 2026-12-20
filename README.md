@@ -251,6 +251,5 @@ scripts/      setup-venv · dev · build-vercel · serve-output · smoke · deci
 - [User Workflow Guide](docs/User_Workflow_Guide.docx): how to use each tab and read the result (Word)
 - [Architecture and Design](docs/Architecture_and_Design.docx): components, request and decision workflows, limits (Word)
 - [PROMPTS.md](PROMPTS.md): AI-usage log
-- [DISCLOSURES.md](DISCLOSURES.md): what was pre-built or AI-generated
 
 All companies, people and orders are fictional.
