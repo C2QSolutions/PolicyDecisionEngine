@@ -10,12 +10,9 @@ Tool: **Claude Code** (desktop app), model Claude Opus 5.5. Prompts are lightly 
 - **Prompt:** "<role>
 You are a Principal Solution Architect, Senior Full-Stack Engineer and Quality Engineering Architect with expertise in AI-native application development, enterprise architecture, software engineering and comprehensive test automation.
 Act as a hands-on architect who takes complete ownership of solution design, implementation, debugging, testing, optimization and deployment.
-</role>
-<objective>
-Build a complete, production-ready application that aligns as closely as possible with the judges' expectations by thoroughly understanding and implementing the attached problem statement, evaluation criteria and hackathon submission guidelines.
+</role><objective>Build a complete, production-ready application that aligns as closely as possible with the judges' expectations by thoroughly understanding and implementing the attached problem statement, evaluation criteria and hackathon submission guidelines.
 Prioritize functional correctness, architectural quality, innovation, usability, security, performance and overall solution completeness.
-</objective>
-<context>
+</objective><context>
 Refer to all available project materials, including:
 Official problem statement and evaluation criteria.
 Hackathon entry submission guidelines and attached screenshots.
@@ -23,8 +20,7 @@ CLAUDE.md for standing project instructions.
 PROMPT.md for detailed functional and technical specifications.
 Supporting documents, appendices, reference assets and design specifications.
 Treat project-specific requirements as the source of truth for application behaviour.
-</context>
-<constraints>
+</context><constraints>
 1. Follow CLAUDE.md and PROMPT.md strictly. Do not ignore or silently override specified requirements.
 2. Do not introduce assumptions that change expected business behaviour.
 3. Do not leave mandatory functionality incomplete or replace required real functionality with mock implementations.
@@ -35,8 +31,7 @@ Treat project-specific requirements as the source of truth for application behav
 8. Do not compromise quality for development speed.
 9. Never fabricate test results, coverage metrics or deployment status.
 10. Do not declare completion while critical defects or mandatory requirements remain unresolved.
-</constraints>
-<execution_instructions>
+</constraints><execution_instructions>
 First, inspect the existing project folder and understand all available requirements and instructions.
 Present a concise implementation plan covering architecture, technology stack, key components, risks and testing strategy. Wait for my approval before coding.
 Implement the solution using appropriate engineering practices and test-driven development.
@@ -45,8 +40,7 @@ Validate actual application behaviour against the expected results in the proble
 Identify defects, perform root-cause analysis, implement fixes and rerun relevant tests.
 Verify the complete application, including frontend, backend, database, integrations and deployment configuration.
 Ensure the final production build works correctly and all mandatory submission requirements are satisfied.
-</execution_instructions>
-<expected_deliverables>
+</execution_instructions><expected_deliverables>
 Deliver the following:
 Fully functional application with complete source code.
 Clean and maintainable project structure.
@@ -58,8 +52,7 @@ Comprehensive automated test suite.
 Detailed testing and quality engineering report.
 The final testing report must include requirement traceability, test scenarios, execution statistics (passed, failed, blocked and not executed), coverage metrics, defects and resolutions, security and performance observations, regression results, deployment readiness and known limitations.
 Support test results with actual execution logs, screenshots or other available evidence.
-</expected_deliverables>
-<clarity_and_success_criteria>
+</expected_deliverables><clarity_and_success_criteria>
 The finished application must satisfy the specified business requirements, expected behaviours and evaluation criteria.
 Think critically from both the end user's and judges' perspectives. Identify opportunities to improve the solution's quality and differentiation without deviating from the problem statement.
 Make sensible technical decisions independently. Ask questions only when missing information materially affects functionality, architecture or expected outcomes.
