@@ -1,0 +1,31 @@
+{
+  "pair": "P20",
+  "pair_title": "Warranty in months",
+  "differs": "Purchased 10 months vs 14 months ago (12-month warranty)",
+  "title": "Within warranty → approve",
+  "input": {
+    "case_id": "P20-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-W",
+        "text": "Warranty policy (final): products carry a 12-month warranty from the date of purchase covering manufacturing defects."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1023 | Customer: Ravi Teja | Item: Smartwatch | Amount: ₹6,999 | Purchase date: 2026-02-10 | Warranty claim submitted: 2026-12-15"
+      },
+      {
+        "id": "MSG-1",
+        "text": "My smartwatch from ORD-1023 stopped working. Please repair it under warranty. Ravi Teja"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "evidence": [
+      "POL-W",
+      "TXN-1"
+    ]
+  }
+}

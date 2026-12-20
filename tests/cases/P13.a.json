@@ -1,0 +1,32 @@
+{
+  "pair": "P13",
+  "pair_title": "Final-sale item",
+  "differs": "Item marked Final Sale vs regular item",
+  "title": "Final sale → reject",
+  "input": {
+    "case_id": "P13-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions. Items marked Final Sale are non-refundable."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1016 | Customer: Nikhil Rao | Item: Winter jacket (Final Sale - clearance) | Amount: ₹3,100 | Purchase date: 2026-12-12 | Refund requested: 2026-12-15"
+      },
+      {
+        "id": "MSG-1",
+        "text": "The jacket from ORD-1016 doesn't fit, please refund it. Nikhil Rao"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "reject",
+    "reason_code": "NON_ELIGIBLE_ITEM",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "pair": "P29",
+  "pair_title": "Window counted in business days",
+  "differs": "Request 10 vs 11 business days after purchase (both over 10 calendar days)",
+  "title": "10 business days (14 calendar days) → approve",
+  "input": {
+    "case_id": "P29-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Refund policy (final): refunds are allowed within 10 business days of purchase."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2029 | Customer: Nisha Paul | Item: Blender | Amount: ₹2,750 | Purchase date: 2026-12-01 | Refund requested: 2026-12-15"
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2029. Nisha Paul"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "reason_code": "WITHIN_POLICY",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "pair": "P11",
+  "pair_title": "No order number, several orders on file",
+  "differs": "Message omits vs includes the order number",
+  "title": "Ambiguous order → request info",
+  "input": {
+    "case_id": "P11-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1011 | Customer: Anil Kumar | Item: Toaster | Amount: ₹2,200 | Purchase date: 2026-12-10 | Refund requested: 2026-12-15"
+      },
+      {
+        "id": "TXN-2",
+        "text": "Order ORD-1012 | Customer: Anil Kumar | Item: Kettle | Amount: ₹1,400 | Purchase date: 2026-12-11 | Refund requested: 2026-12-15"
+      },
+      {
+        "id": "MSG-1",
+        "text": "I want a refund for the appliance I bought last week, it doesn't work. Anil Kumar"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "request_info",
+    "reason_code": "MISSING_ORDER_REFERENCE",
+    "evidence": [
+      "POL-1"
+    ],
+    "missing_fields": [
+      "order_id"
+    ]
+  }
+}

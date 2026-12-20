@@ -1,0 +1,37 @@
+{
+  "pair": "P34",
+  "pair_title": "Exception limit on the exact day",
+  "differs": "Window extended to 20 vs 21 days; request on day 21",
+  "title": "Extended to 20 days, day 21 → reject",
+  "input": {
+    "case_id": "P34-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2034 | Customer: Arun Bose | Item: Printer | Amount: ₹7,400 | Purchase date: 2026-12-01 | Refund requested: 2026-12-22"
+      },
+      {
+        "id": "EXC-1",
+        "text": "Exception Register: ORD-2034 refund window extended to 20 days. Status: approved."
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2034. Arun Bose"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "reject",
+    "reason_code": "EXCEPTION_DOES_NOT_COVER",
+    "evidence": [
+      "POL-1",
+      "TXN-1",
+      "EXC-1"
+    ]
+  }
+}

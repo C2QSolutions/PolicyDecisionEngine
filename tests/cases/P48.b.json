@@ -1,0 +1,36 @@
+{
+  "pair": "P48",
+  "pair_title": "Records disagree on the amount",
+  "differs": "Payment record ₹18,000 vs ₹8,000 (approval needed above ₹10,000)",
+  "title": "Both records show ₹8,000 → approve",
+  "input": {
+    "case_id": "P48-B",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Refund policy (final): refunds are allowed within 14 days of purchase. Refunds above ₹10,000 need recorded manager approval."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2049 | Customer: Chitra Rao | Item: Phone | Amount: ₹8,000 | Purchase date: 2026-12-10 | Refund requested: 2026-12-15"
+      },
+      {
+        "id": "TXN-2",
+        "text": "Payment record for order ORD-2049 | Customer: Chitra Rao | Amount: ₹8,000"
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2049. Chitra Rao"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "reason_code": "WITHIN_POLICY",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

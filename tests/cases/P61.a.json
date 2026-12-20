@@ -1,0 +1,32 @@
+{
+  "pair": "P61",
+  "pair_title": "Opened vs unopened software",
+  "differs": "Recorded item condition: opened vs unopened",
+  "title": "Opened software → reject",
+  "input": {
+    "case_id": "P61-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Refund policy (final): refunds are allowed within 14 days of purchase. Opened software is not refundable."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2064 | Customer: Varun Nair | Item: Opened software box | Amount: ₹4,400 | Purchase date: 2026-12-10 | Refund requested: 2026-12-14"
+      },
+      {
+        "id": "MSG-1",
+        "text": "The box is unopened. Please refund ORD-2064. Varun Nair"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "reject",
+    "reason_code": "NON_ELIGIBLE_ITEM",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

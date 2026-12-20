@@ -1,0 +1,32 @@
+{
+  "pair": "P55",
+  "pair_title": "Hard maximum refund amount",
+  "differs": "Recorded amount ₹5,000 vs ₹5,500 (maximum ₹5,000)",
+  "title": "At the maximum → approve",
+  "input": {
+    "case_id": "P55-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Refund policy (final): refunds are allowed within 14 days of purchase. Online refunds are capped at ₹5,000 per order."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2057 | Customer: Sunil Roy | Item: Drill | Amount: ₹5,000 | Purchase date: 2026-12-10 | Refund requested: 2026-12-14"
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2057. Sunil Roy"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "reason_code": "WITHIN_POLICY",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

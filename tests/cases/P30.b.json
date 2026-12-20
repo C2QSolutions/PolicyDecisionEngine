@@ -1,0 +1,32 @@
+{
+  "pair": "P30",
+  "pair_title": "Window stated in hours",
+  "differs": "Request 2 days vs 3 days after delivery (48-hour window)",
+  "title": "3 days after delivery → reject",
+  "input": {
+    "case_id": "P30-B",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Grocery refund policy (final): refunds are allowed within 48 hours of delivery."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2030 | Customer: Farah Khan | Item: Fruit box | Amount: ₹640 | Purchase date: 2026-12-08 | Delivered: 2026-12-10 | Refund requested: 2026-12-13"
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2030. Farah Khan"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "reject",
+    "reason_code": "OUTSIDE_REFUND_WINDOW",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

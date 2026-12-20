@@ -1,0 +1,36 @@
+{
+  "pair": "P47",
+  "pair_title": "Records disagree on the customer",
+  "differs": "Second record names a different customer vs the same customer",
+  "title": "Both records agree → approve",
+  "input": {
+    "case_id": "P47-B",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2048 | Customer: Alok Jain | Item: Monitor | Amount: ₹8,800 | Purchase date: 2026-12-10 | Refund requested: 2026-12-15"
+      },
+      {
+        "id": "TXN-2",
+        "text": "Payment record for order ORD-2048 | Customer: Alok Jain | Amount: ₹8,800"
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2048."
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "reason_code": "WITHIN_POLICY",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

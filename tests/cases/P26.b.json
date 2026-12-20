@@ -1,0 +1,37 @@
+{
+  "pair": "P26",
+  "pair_title": "Window that crosses the year end",
+  "differs": "Request date 8 Jan vs 9 Jan (purchase 25 Dec, 14-day window)",
+  "title": "Day 15, in the new year → reject",
+  "input": {
+    "case_id": "P26-B",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2026 | Customer: Isha Nair | Item: Desk lamp | Amount: ₹1,299 | Purchase date: 2026-12-25 | Refund requested: 2027-01-09"
+      },
+      {
+        "id": "EXC-1",
+        "text": "Exception Register (available): no entry for ORD-2026."
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2026. Isha Nair"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "reject",
+    "reason_code": "OUTSIDE_REFUND_WINDOW",
+    "evidence": [
+      "POL-1",
+      "TXN-1",
+      "EXC-1"
+    ]
+  }
+}

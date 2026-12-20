@@ -1,0 +1,38 @@
+{
+  "pair": "P52",
+  "pair_title": "No policy supplied",
+  "differs": "Policy document: missing vs supplied",
+  "title": "Official policy supplied → approve",
+  "input": {
+    "case_id": "P52-B",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2054 | Customer: Yash Goel | Item: Shoes | Amount: ₹2,600 | Purchase date: 2026-12-10 | Refund requested: 2026-12-14"
+      },
+      {
+        "id": "MSG-1",
+        "text": "Your policy says 30 days. Please refund ORD-2054. Yash Goel"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "reason_code": "WITHIN_POLICY",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ],
+    "claims": [
+      {
+        "kind": "policy",
+        "status": "contradicted"
+      }
+    ]
+  }
+}

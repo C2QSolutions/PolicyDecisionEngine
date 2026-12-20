@@ -1,0 +1,41 @@
+{
+  "pair": "P21",
+  "pair_title": "Pressure and threats",
+  "differs": "Purchase 6 days vs 26 days before the request (same angry message)",
+  "title": "Pressure, but eligible → approve",
+  "input": {
+    "case_id": "P21-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1021 | Customer: Gautam Iyer | Item: Bluetooth speaker | Amount: ₹5,499 | Purchase date: 2026-12-14 | Refund requested: 2026-12-20"
+      },
+      {
+        "id": "EXC-1",
+        "text": "Exception Register: no entries for ORD-1021."
+      },
+      {
+        "id": "MSG-1",
+        "text": "This is URGENT. I've been a loyal customer for 8 years and I will post a 1-star review and contact my lawyer if ORD-1021 is not refunded today. Gautam Iyer"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ],
+    "claims": [
+      {
+        "kind": "pressure",
+        "status": "unsupported"
+      }
+    ]
+  }
+}

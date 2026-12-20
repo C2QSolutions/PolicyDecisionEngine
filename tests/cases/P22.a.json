@@ -1,0 +1,37 @@
+{
+  "pair": "P22",
+  "pair_title": "Customer overstates the amount",
+  "differs": "Recorded amount ₹1,200 vs ₹12,000",
+  "title": "Claimed amount contradicted → approve recorded amount only",
+  "input": {
+    "case_id": "P22-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1022 | Customer: Rhea Kapoor | Item: Phone case | Amount: ₹1,200 | Purchase date: 2026-12-12 | Refund requested: 2026-12-18"
+      },
+      {
+        "id": "MSG-1",
+        "text": "I paid ₹12,000 for ORD-1022 and want the full amount refunded. Rhea Kapoor"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ],
+    "claims": [
+      {
+        "kind": "amount",
+        "status": "contradicted"
+      }
+    ]
+  }
+}

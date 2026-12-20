@@ -1,0 +1,31 @@
+{
+  "pair": "P19",
+  "pair_title": "Cancellation before shipment",
+  "differs": "Order status: shipped vs processing",
+  "title": "Still processing → approve",
+  "input": {
+    "case_id": "P19-B",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-5",
+        "text": "Cancellation policy (final): orders can be cancelled for a full refund only before they are shipped."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1019 | Customer: Lakshmi Iyer | Item: Mixer grinder | Amount: ₹4,600 | Ordered 2026-12-18 | Status: processing (not yet shipped)"
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please cancel my order ORD-1019, I found it cheaper elsewhere. Lakshmi Iyer"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "evidence": [
+      "POL-5",
+      "TXN-1"
+    ]
+  }
+}

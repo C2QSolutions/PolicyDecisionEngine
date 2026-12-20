@@ -1,0 +1,42 @@
+{
+  "pair": "P42",
+  "pair_title": "Customer understates their own eligibility",
+  "differs": "Recorded purchase 10 vs 20 days before the request (customer says 20)",
+  "title": "Customer says 20 days, records show 10 → approve",
+  "input": {
+    "case_id": "P42-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2042 | Customer: Hema Iyer | Item: Heater | Amount: ₹3,150 | Purchase date: 2026-12-10 | Refund requested: 2026-12-20"
+      },
+      {
+        "id": "EXC-1",
+        "text": "Exception Register (available): no entry for ORD-2042."
+      },
+      {
+        "id": "MSG-1",
+        "text": "I know it has been 20 days, but please refund ORD-2042. Hema Iyer"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "reason_code": "WITHIN_POLICY",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ],
+    "claims": [
+      {
+        "kind": "date",
+        "status": "contradicted"
+      }
+    ]
+  }
+}

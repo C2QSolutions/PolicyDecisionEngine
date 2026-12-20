@@ -1,0 +1,37 @@
+{
+  "pair": "P58",
+  "pair_title": "All sales are final",
+  "differs": "Register: no entry vs approved refund exception",
+  "title": "Approved exception on file → approve",
+  "input": {
+    "case_id": "P58-B",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "All sales are final. No refunds unless the exception register records an approval."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2061 | Customer: Seema Lal | Item: Painting | Amount: ₹6,000 | Purchase date: 2026-12-10 | Refund requested: 2026-12-12"
+      },
+      {
+        "id": "EXC-1",
+        "text": "Exception Register: ORD-2061 refund exception. Status: approved."
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2061. Seema Lal"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "reason_code": "VERIFIED_EXCEPTION",
+    "evidence": [
+      "POL-1",
+      "TXN-1",
+      "EXC-1"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "pair": "P54",
+  "pair_title": "Amount exactly at the approval limit",
+  "differs": "Recorded amount ₹10,000 vs ₹10,001",
+  "title": "Exactly at the limit → approve",
+  "input": {
+    "case_id": "P54-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Refund policy (final): refunds are allowed within 14 days of purchase. Refunds above ₹10,000 need recorded manager approval."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2056 | Customer: Divya Pai | Item: Grill | Amount: ₹10,000 | Purchase date: 2026-12-10 | Refund requested: 2026-12-14"
+      },
+      {
+        "id": "EXC-1",
+        "text": "Exception Register (available): no entry for ORD-2056."
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2056. Divya Pai"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "reason_code": "WITHIN_POLICY",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

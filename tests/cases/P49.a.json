@@ -1,0 +1,45 @@
+{
+  "pair": "P49",
+  "pair_title": "Photo evidence is for another order",
+  "differs": "Support log photos belong to ORD-2059 vs ORD-2050",
+  "title": "Photos are for a different order → request info",
+  "input": {
+    "case_id": "P49-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Refund policy (final): refunds are allowed within 14 days of purchase. Damaged items require photo evidence."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2050 | Customer: Uma Shetty | Item: Vase | Amount: ₹1,150 | Purchase date: 2026-12-10 | Refund requested: 2026-12-13"
+      },
+      {
+        "id": "SUP-1",
+        "text": "Support log for ORD-2059: photos received and verified."
+      },
+      {
+        "id": "MSG-1",
+        "text": "The vase arrived damaged. I sent you photos. Refund ORD-2050. Uma Shetty"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "request_info",
+    "reason_code": "MISSING_REQUIRED_PROOF",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ],
+    "missing_fields": [
+      "photo_evidence"
+    ],
+    "claims": [
+      {
+        "kind": "condition",
+        "status": "unsupported"
+      }
+    ]
+  }
+}

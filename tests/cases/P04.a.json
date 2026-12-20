@@ -1,0 +1,35 @@
+{
+  "pair": "P04",
+  "pair_title": "Boundary: day 14 vs day 15",
+  "differs": "Request date 15 Dec vs 16 Dec (purchase 1 Dec)",
+  "title": "Exactly 14 days → approve (inclusive)",
+  "input": {
+    "case_id": "P04-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Invoice INV-77 for order ORD-1004. Customer: Meera Pillai. Product: Yoga mat. Total paid: Rs. 1,299. Purchased 1 December 2026. Refund requested on 15 Dec 2026."
+      },
+      {
+        "id": "EXC-1",
+        "text": "Exception Register: available; no extension on file for ORD-1004."
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-1004, the mat is too thin. Regards, Meera Pillai"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

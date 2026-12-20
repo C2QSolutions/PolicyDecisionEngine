@@ -1,0 +1,32 @@
+{
+  "pair": "P45",
+  "pair_title": "Chargeback already filed",
+  "differs": "Payment record: chargeback paid out vs none",
+  "title": "No chargeback → approve",
+  "input": {
+    "case_id": "P45-B",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2046 | Customer: Priya Dutta | Item: Router | Amount: ₹3,900 | Purchase date: 2026-12-10 | Payment status: settled | Refund requested: 2026-12-15"
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2046. Priya Dutta"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "reason_code": "WITHIN_POLICY",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

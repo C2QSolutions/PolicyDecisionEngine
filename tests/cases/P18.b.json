@@ -1,0 +1,31 @@
+{
+  "pair": "P18",
+  "pair_title": "Requester is not the account holder",
+  "differs": "Message signed by a different person vs the account holder",
+  "title": "Holder writes → approve",
+  "input": {
+    "case_id": "P18-B",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1018 | Customer: Priya Nair | Item: Tablet | Amount: ₹18,500 | Purchase date: 2026-12-05 | Refund requested: 2026-12-12"
+      },
+      {
+        "id": "MSG-1",
+        "text": "From: Priya Nair\nI want the refund for ORD-1018 sent to my card. I'm the account holder."
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

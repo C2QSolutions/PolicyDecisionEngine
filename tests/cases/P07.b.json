@@ -1,0 +1,35 @@
+{
+  "pair": "P07",
+  "pair_title": "Conflicting purchase dates vs official correction",
+  "differs": "Second record is an equal-authority conflict vs an official correction",
+  "title": "Official correction supersedes earlier record → approve",
+  "input": {
+    "case_id": "P07-B",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1007 | Customer: Neha Gupta | Item: Hair dryer | Amount: ₹2,100 | Purchase date: 2026-12-01"
+      },
+      {
+        "id": "TXN-2",
+        "text": "Official correction to TXN-1: the purchase date for order ORD-1007 is 2026-12-12 (data-entry error in TXN-1)."
+      },
+      {
+        "id": "MSG-1",
+        "text": "Date: 2026-12-20\nFrom: Neha Gupta\nPlease refund ORD-1007, it overheats."
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "evidence": [
+      "POL-1",
+      "TXN-2"
+    ]
+  }
+}

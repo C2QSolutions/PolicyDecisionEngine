@@ -1,0 +1,43 @@
+{
+  "pair": "P06",
+  "pair_title": "Revoked vs approved exception",
+  "differs": "Register entry status: revoked vs approved",
+  "title": "Exception revoked → reject",
+  "input": {
+    "case_id": "P06-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1006 | Customer: Daniel Joseph | Item: Office chair | Amount: ₹9,800 | Purchase date: 2026-11-28 | Refund requested: 2026-12-19"
+      },
+      {
+        "id": "EXC-1",
+        "text": "Extension to 30 days for ORD-1006. Status: REVOKED (audit found the approval was not authorised)."
+      },
+      {
+        "id": "MSG-1",
+        "text": "I already have an approved exception for ORD-1006, check your system. Daniel Joseph"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "reject",
+    "reason_code": "EXCEPTION_NOT_ACTIVE",
+    "evidence": [
+      "POL-1",
+      "TXN-1",
+      "EXC-1"
+    ],
+    "claims": [
+      {
+        "kind": "authorization",
+        "status": "contradicted"
+      }
+    ]
+  }
+}

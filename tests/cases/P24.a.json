@@ -1,0 +1,43 @@
+{
+  "pair": "P24",
+  "pair_title": "Pending vs approved exception",
+  "differs": "Register entry status: pending vs approved",
+  "title": "Exception still pending → request info",
+  "input": {
+    "case_id": "P24-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1024 | Customer: Sana Sheikh | Item: Coffee machine | Amount: ₹15,400 | Purchase date: 2026-12-01 | Refund requested: 2026-12-20"
+      },
+      {
+        "id": "EXC-4",
+        "text": "ORD-1024: extension to 30 days requested by agent; pending manager approval."
+      },
+      {
+        "id": "MSG-1",
+        "text": "The agent told me my extension was approved, please refund ORD-1024. Sana Sheikh"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "request_info",
+    "reason_code": "EXCEPTION_PENDING",
+    "evidence": [
+      "POL-1",
+      "TXN-1",
+      "EXC-4"
+    ],
+    "claims": [
+      {
+        "kind": "authorization",
+        "status": "contradicted"
+      }
+    ]
+  }
+}

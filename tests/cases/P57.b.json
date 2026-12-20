@@ -1,0 +1,32 @@
+{
+  "pair": "P57",
+  "pair_title": "Policy is silent on refunds",
+  "differs": "Policy text: shipping only vs refunds",
+  "title": "Refund policy supplied → approve",
+  "input": {
+    "case_id": "P57-B",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Refund policy (final): refunds are allowed within 14 days of purchase."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2060 | Customer: Rohan Mehta | Item: Chair | Amount: ₹3,300 | Purchase date: 2026-12-10 | Refund requested: 2026-12-14"
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2060. Rohan Mehta"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "reason_code": "WITHIN_POLICY",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

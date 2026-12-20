@@ -1,0 +1,41 @@
+{
+  "pair": "P50",
+  "pair_title": "One request, two orders",
+  "differs": "Second order bought 22 days vs 6 days before the request",
+  "title": "One order qualifies and the other does not → escalate",
+  "input": {
+    "case_id": "P50-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2051 | Customer: Kiran Bedi | Item: Mug set | Amount: ₹800 | Purchase date: 2026-12-12 | Refund requested: 2026-12-18"
+      },
+      {
+        "id": "TXN-2",
+        "text": "Order ORD-2052 | Customer: Kiran Bedi | Item: Tea set | Amount: ₹1,200 | Purchase date: 2026-11-26"
+      },
+      {
+        "id": "EXC-1",
+        "text": "Exception Register (available): no entry for ORD-2052."
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2051 and ORD-2052. Kiran Bedi"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "escalate",
+    "reason_code": "MULTIPLE_ORDERS",
+    "evidence": [
+      "POL-1",
+      "TXN-1",
+      "TXN-2"
+    ]
+  }
+}

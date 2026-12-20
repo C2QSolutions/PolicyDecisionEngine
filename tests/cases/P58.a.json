@@ -1,0 +1,36 @@
+{
+  "pair": "P58",
+  "pair_title": "All sales are final",
+  "differs": "Register: no entry vs approved refund exception",
+  "title": "Blanket no-refund policy → reject",
+  "input": {
+    "case_id": "P58-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "All sales are final. No refunds unless the exception register records an approval."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2061 | Customer: Seema Lal | Item: Painting | Amount: ₹6,000 | Purchase date: 2026-12-10 | Refund requested: 2026-12-12"
+      },
+      {
+        "id": "EXC-1",
+        "text": "Exception Register (available): no entry for ORD-2061."
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2061. Seema Lal"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "reject",
+    "reason_code": "NON_ELIGIBLE_ITEM",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

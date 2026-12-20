@@ -1,0 +1,32 @@
+{
+  "pair": "P51",
+  "pair_title": "No binding policy in the packet",
+  "differs": "The only policy is a draft vs final",
+  "title": "The policy is final → approve",
+  "input": {
+    "case_id": "P51-B",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "FINAL refund policy (approved): refunds are allowed within 14 days of purchase."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2053 | Customer: Lata Nair | Item: Clock | Amount: ₹990 | Purchase date: 2026-12-10 | Refund requested: 2026-12-14"
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2053. Lata Nair"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "reason_code": "WITHIN_POLICY",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

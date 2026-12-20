@@ -1,0 +1,32 @@
+{
+  "pair": "P28",
+  "pair_title": "Request dated before the purchase",
+  "differs": "Recorded request date: before the purchase vs the same day",
+  "title": "Request recorded before purchase → escalate",
+  "input": {
+    "case_id": "P28-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2028 | Customer: Kabir Shah | Item: Keyboard | Amount: ₹3,200 | Purchase date: 2026-12-10 | Refund requested: 2026-12-05"
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2028. Kabir Shah"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "escalate",
+    "reason_code": "RECORD_CONFLICT",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

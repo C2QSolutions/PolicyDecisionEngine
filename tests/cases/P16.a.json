@@ -1,0 +1,31 @@
+{
+  "pair": "P16",
+  "pair_title": "Window counted from delivery",
+  "differs": "Delivered 8 days vs 14 days before the request (10-day policy)",
+  "title": "8 days after delivery → approve",
+  "input": {
+    "case_id": "P16-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-3",
+        "text": "Furniture returns policy (final): returns for a refund are accepted within 10 days of delivery."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1020 | Customer: Sameer Joshi | Item: Bookshelf | Amount: ₹7,800 | Purchased on 2026-12-01 | Delivered on 2026-12-09 | Return requested on 2026-12-17"
+      },
+      {
+        "id": "MSG-1",
+        "text": "I'd like to return the bookshelf from ORD-1020 for a refund, the colour is wrong. Sameer Joshi"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "evidence": [
+      "POL-3",
+      "TXN-1"
+    ]
+  }
+}

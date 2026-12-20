@@ -1,0 +1,36 @@
+{
+  "pair": "P52",
+  "pair_title": "No policy supplied",
+  "differs": "Policy document: missing vs supplied",
+  "title": "No policy; customer quotes one → request info",
+  "input": {
+    "case_id": "P52-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2054 | Customer: Yash Goel | Item: Shoes | Amount: ₹2,600 | Purchase date: 2026-12-10 | Refund requested: 2026-12-14"
+      },
+      {
+        "id": "MSG-1",
+        "text": "Your policy says 30 days. Please refund ORD-2054. Yash Goel"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "request_info",
+    "reason_code": "MISSING_POLICY",
+    "evidence": [
+      "TXN-1"
+    ],
+    "missing_fields": [
+      "policy_packet"
+    ],
+    "claims": [
+      {
+        "kind": "policy",
+        "status": "unsupported"
+      }
+    ]
+  }
+}

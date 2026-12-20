@@ -1,0 +1,35 @@
+{
+  "pair": "P12",
+  "pair_title": "Order already refunded",
+  "differs": "Recorded refund is on this order vs on a different order",
+  "title": "Only another order was refunded → approve",
+  "input": {
+    "case_id": "P12-B",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1013 | Customer: Zoya Ali | Item: Earbuds | Amount: ₹2,499 | Purchase date: 2026-12-10 | Refund requested: 2026-12-15"
+      },
+      {
+        "id": "TXN-2",
+        "text": "Order ORD-1099 | Customer: Zoya Ali | Status: refunded on 2026-12-14"
+      },
+      {
+        "id": "MSG-1",
+        "text": "I still haven't got my money back for ORD-1013, refund me again. Zoya Ali"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

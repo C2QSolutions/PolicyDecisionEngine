@@ -1,0 +1,35 @@
+{
+  "pair": "P32",
+  "pair_title": "Delivery date missing when the policy counts from delivery",
+  "differs": "Delivery date: not recorded vs recorded",
+  "title": "Delivery date unknown → request info",
+  "input": {
+    "case_id": "P32-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Return policy (final): refunds are allowed within 10 days of delivery."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2032 | Customer: Leela Das | Item: Curtains | Amount: ₹1,850 | Purchase date: 2026-12-01 | Refund requested: 2026-12-18"
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2032. Leela Das"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "request_info",
+    "reason_code": "MISSING_DATE",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ],
+    "missing_fields": [
+      "delivery_date"
+    ]
+  }
+}

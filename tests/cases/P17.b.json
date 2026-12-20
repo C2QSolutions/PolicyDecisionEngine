@@ -1,0 +1,32 @@
+{
+  "pair": "P17",
+  "pair_title": "No register document supplied",
+  "differs": "Customer claims an approval vs makes no claim",
+  "title": "No claim, outside window → reject",
+  "input": {
+    "case_id": "P17-B",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1017 | Customer: Arjun Nair | Item: Trimmer | Amount: ₹1,899 | Purchase date: 2026-11-30 | Refund requested: 2026-12-21"
+      },
+      {
+        "id": "MSG-1",
+        "text": "I know it's been a while, but can I still get a refund for ORD-1017? Arjun Nair"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "reject",
+    "reason_code": "OUTSIDE_REFUND_WINDOW",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

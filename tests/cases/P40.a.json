@@ -1,0 +1,32 @@
+{
+  "pair": "P40",
+  "pair_title": "Customer claims premium membership",
+  "differs": "Account record: Standard vs Premium member; request on day 20",
+  "title": "Record shows a Standard account → reject",
+  "input": {
+    "case_id": "P40-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Refund policy (final): refunds are allowed within 14 days of purchase. Premium members may request a refund within 30 days of purchase."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2040 | Customer: Zoya Ali | Item: Trolley bag | Amount: ₹6,300 | Purchase date: 2026-12-01 | Membership: Standard | Refund requested: 2026-12-21"
+      },
+      {
+        "id": "MSG-1",
+        "text": "I am a Premium member, so I have 30 days. Refund ORD-2040. Zoya Ali"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "reject",
+    "reason_code": "OUTSIDE_REFUND_WINDOW",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

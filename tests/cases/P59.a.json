@@ -1,0 +1,37 @@
+{
+  "pair": "P59",
+  "pair_title": "Exception covers the item, not the deadline",
+  "differs": "Purchase 43 vs 4 days before the request (final-sale exception both times)",
+  "title": "Final-sale exception, but day 43 → reject",
+  "input": {
+    "case_id": "P59-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Refund policy (final): refunds are allowed within 14 days of purchase. Final sale items are not refundable unless the exception register records an approval."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-2062 | Customer: Tarun Vyas | Item: Boots (Final Sale) | Amount: ₹3,700 | Purchase date: 2026-11-01 | Refund requested: 2026-12-14"
+      },
+      {
+        "id": "EXC-1",
+        "text": "Exception Register: ORD-2062 final sale exception. Status: approved."
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund ORD-2062. Tarun Vyas"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "reject",
+    "reason_code": "EXCEPTION_DOES_NOT_COVER",
+    "evidence": [
+      "POL-1",
+      "TXN-1",
+      "EXC-1"
+    ]
+  }
+}

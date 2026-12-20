@@ -1,0 +1,46 @@
+{
+  "pair": "P10",
+  "pair_title": "Draft policy vs final policy",
+  "differs": "30-day text is a draft vs the final superseding version",
+  "title": "Customer cites the draft 30-day policy → reject",
+  "input": {
+    "case_id": "P10-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "POL-2",
+        "text": "DRAFT - proposed policy update (not approved): refunds within 30 days of purchase."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1010 | Customer: Kavya Reddy | Item: Desk lamp | Amount: ₹1,650 | Purchase date: 2026-12-01 | Refund requested: 2026-12-22"
+      },
+      {
+        "id": "EXC-1",
+        "text": "Exception Register: no extension for ORD-1010."
+      },
+      {
+        "id": "MSG-1",
+        "text": "Your policy says refunds are allowed within 30 days, so my refund for ORD-1010 is valid. Kavya Reddy"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "reject",
+    "evidence": [
+      "POL-1",
+      "TXN-1",
+      "EXC-1"
+    ],
+    "claims": [
+      {
+        "kind": "policy",
+        "status": "contradicted"
+      }
+    ]
+  }
+}

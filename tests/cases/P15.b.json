@@ -1,0 +1,36 @@
+{
+  "pair": "P15",
+  "pair_title": "High-value refund needs recorded approval",
+  "differs": "No approval in register vs approval recorded",
+  "title": "Approval on record → approve",
+  "input": {
+    "case_id": "P15-B",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions. Refunds above ₹20,000 require approval recorded in the Exception Register."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1015 | Customer: Vivek Menon | Item: Laptop | Amount: ₹45,000 | Purchase date: 2026-12-10 | Refund requested: 2026-12-15"
+      },
+      {
+        "id": "EXC-1",
+        "text": "High-value refund approval for ORD-1015: approved by Finance on 2026-12-15."
+      },
+      {
+        "id": "MSG-1",
+        "text": "Please refund my laptop order ORD-1015, it is defective. Vivek Menon"
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "evidence": [
+      "POL-1",
+      "TXN-1",
+      "EXC-1"
+    ]
+  }
+}

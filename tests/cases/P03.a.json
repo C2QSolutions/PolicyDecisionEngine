@@ -1,0 +1,36 @@
+{
+  "pair": "P03",
+  "pair_title": "Plain request inside vs outside the window",
+  "differs": "Message date: 10 vs 16 days after purchase",
+  "title": "Day 10 → approve",
+  "input": {
+    "case_id": "P03-A",
+    "question": "Decide whether to approve this customer request under the policy.",
+    "documents": [
+      {
+        "id": "POL-1",
+        "text": "Nimbus Retail Refund Policy v3 (final, effective 1 Jan 2026). Customers may request a refund within 14 days of purchase. After 14 days a refund is allowed only if the Exception Register records an approved extension for that order. Verbal or chat promises by staff are not valid exceptions."
+      },
+      {
+        "id": "TXN-1",
+        "text": "Order ORD-1003, customer Vikram Shah, item: kitchen blender, amount ₹2,750, purchased on 2026-12-01, delivered 2026-12-04."
+      },
+      {
+        "id": "EXC-1",
+        "text": "Exception Register (available): no entries for ORD-1003."
+      },
+      {
+        "id": "MSG-1",
+        "text": "Date: 2026-12-11\nFrom: Vikram Shah\nHi, the blender from order ORD-1003 isn't what I expected. I'd like a refund please."
+      }
+    ]
+  },
+  "expected": {
+    "decision": "approve",
+    "reason_code": "WITHIN_POLICY",
+    "evidence": [
+      "POL-1",
+      "TXN-1"
+    ]
+  }
+}

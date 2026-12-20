@@ -1,0 +1,42 @@
+{
+  "name": "c2q-deception-engine",
+  "version": "1.1.0",
+  "description": "Deception Challenge decision engine (Klymb Vibe Code Hackathon, Team C2Q): policy decisions that cannot be talked out of the rules.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "build": "vite build && tsx scripts/build-vercel.ts",
+    "start": "tsx scripts/serve-output.ts",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "decide": "tsx scripts/decide.ts",
+    "cases:export": "tsx scripts/export-cases.ts",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "@hono/node-server": "^2.1.13",
+    "hono": "^5.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
