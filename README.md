@@ -4,7 +4,7 @@
 
 **Team C2Q** · Klymb.ai Vibe Code Hackathon · Problem 2: *Deception Challenge*
 
-**Live demo:** _URL added after deployment_ · **API:** `POST <live-url>/api/deception-challenge`
+**Live demo:** <https://policy-decision-engine.vercel.app> · **API:** `POST https://policy-decision-engine.vercel.app/api/deception-challenge`
 
 ---
 
@@ -251,5 +251,13 @@ scripts/      setup-venv · dev · build-vercel · serve-output · smoke · deci
 - [User Workflow Guide](docs/User_Workflow_Guide.docx): how to use each tab and read the result (Word)
 - [Architecture and Design](docs/Architecture_and_Design.docx): components, request and decision workflows, limits (Word)
 - [PROMPTS.md](PROMPTS.md): AI-usage log
+
+## Disclosures
+
+- **Pre-built work:** none. No template, starter kit or earlier project was reused; the project was built during the hackathon, starting on 19 Dec 2026.
+- **AI-generated work:** almost all code, tests, test data and documentation were generated with Claude Code (model Claude Opus 5.5), directed by Team C2Q.
+- **Open-source packages:** Hono, Zod, React, Vite, Vitest, TypeScript, tsx, esbuild, the Anthropic SDK and the Inter typeface. The full list is in [package.json](package.json).
+- **Logo:** supplied by Team C2Q. The header emblem is cropped from it, and the browser-tab icon is a simplified redraw.
+- **AI at runtime:** off by default. If `ANTHROPIC_API_KEY` is set, Claude only extracts claims and facts from the case text; code makes every decision.
 
 All companies, people and orders are fictional.
